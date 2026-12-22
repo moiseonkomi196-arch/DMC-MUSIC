@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMC MUSIC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101018;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#191925;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #333;
+}
+.logo{font-size:25px;font-weight:bold;color:#a879ff}
+nav{padding:15px;display:flex;justify-content:space-around}
+nav a{color:white;text-decoration:none}
+.hero{text-align:center;padding:55px 20px}
+.hero h1{font-size:38px;color:#a879ff}
+.hero p{color:#bbb}
+button{
+ background:#8c52ff;color:white;border:0;
+ padding:13px 20px;border-radius:8px;
+ font-size:16px;cursor:pointer;
+}
+section{padding:25px 20px}
+.card{
+ background:#1d1d2b;padding:20px;
+ border-radius:14px;margin:15px 0;
+}
+input{
+ width:100%;padding:13px;margin:10px 0;
+ border-radius:8px;border:1px solid #555;
+ background:#292938;color:white;
+}
+h2{color:#b58cff}
+footer{text-align:center;padding:25px;color:#aaa}
+audio{width:100%;margin-top:15px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎵 DMC MUSIC</div>
+<div>☰</div>
+</header>
+
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#musiques">Musiques</a>
+<a href="#artiste">Artistes</a>
+</nav>
+
+<div class="hero" id="accueil">
+<h1>BIENVENUE SUR DMC MUSIC</h1>
+<p>La musique africaine mérite une grande scène.</p>
+<p>Écoute, découvre et partage tes talents.</p>
+<button onclick="document.getElementById('artiste').scrollIntoView()">Devenir artiste</button>
+</div>
+
+<section id="musiques">
+<h2>🎧 Découvrir les musiques</h2>
+<div class="card">
+<h3>Bienvenue sur DMC MUSIC</h3>
+<p>Les meilleurs talents seront bientôt ici.</p>
+</div>
+</section>
+
+<section id="artiste">
+<h2>🎤 Espace artiste</h2>
+<div class="card">
+<h3>Créer un compte artiste</h3>
+<input id="nom" placeholder="Nom de l'artiste">
+<input id="email" type="email" placeholder="Adresse e-mail">
+<button onclick="inscription()">Créer mon compte</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>📀 Publier une musique</h3>
+<input type="text" placeholder="Titre de la musique">
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="lecteur" controls hidden></audio>
+<p id="statut"></p>
+<button onclick="publier()">Préparer ma musique</button>
+</div>
+</section>
+
+<section>
+<h2>💰 Revenus des artistes</h2>
+<div class="card">
+<p>Retrait minimum : <strong>1 000 FCFA</strong></p>
+<p>Paiements prévus via MTN Mobile Money.</p>
+<p>Les paiements seront activés après configuration du système sécurisé.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 DMC MUSIC</p>
+<p>La musique nous rassemble.</p>
+</footer>
+
+<script>
+function inscription(){
+ const nom=document.getElementById('nom').value;
+ const email=document.getElementById('email').value;
+ if(!nom || !email){
+  alert("Remplis les deux champs.");
+  return;
+ }
+ document.getElementById('message').textContent=
+ "Formulaire de démonstration prêt pour "+nom+".";
+}
+const fichier=document.getElementById('audioFile');
+fichier.addEventListener('change',function(){
+ const audio=document.getElementById('lecteur');
+ if(this.files.length){
+  audio.src=URL.createObjectURL(this.files[0]);
+  audio.hidden=false;
+  document.getElementById('statut').textContent=
+  "Musique sélectionnée : "+this.files[0].name;
+ }
+});
+function publier(){
+ if(!fichier.files.length){
+  alert("Choisis d'abord une musique.");
+  return;
+ }
+ alert("Musique prête pour la prochaine étape.");
+}
+</script>
+
+</body>
+</html>
